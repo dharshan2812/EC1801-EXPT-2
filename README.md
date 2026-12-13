@@ -17,17 +17,67 @@ The basic logic gates realize the following Boolean functions:
 # Theory / Synopsis
 Logic gates are the basic building blocks of digital systems. NAND and NOR are universal gates. XOR produces 1 when its inputs differ, while XNOR produces 1 when its inputs are equal.
 # Files to be Created
-File name	Purpose
-logic_gates.v	Logic-gate RTL
-logic_gates_tb.v	All input combinations and VCD generation
+<img width="755" height="120" alt="image" src="https://github.com/user-attachments/assets/591c8f69-58fc-4d79-9bbe-3c7c120f01ee" />
+
+#Design/RTL Program
  # Verilog  Program
+// gedit basic_gates.v
+
+module basic_gates (
+input wire a,
+input wire b,
+output wire y_and,
+output wire y_or,
+output wire y_not
+
+assign y_and = a & b; // AND gate
+assign y_or = a | b; // OR gate
+// NOT gate (inverter)
+assign y_not = ~a;
+
+endmodule
 
 # **Test Bench Program**
 
+module tb2;
 
+reg a, b;
+wire y_and, y_or, y_not;
 
+// Instantiate the design under test (DUT)
+basic_gates uut (
+.a(a),
+.b(b),
+.y_and(y_and),
+.y_or(y_or),
+.y_not(y_not)
 
- 
+// dump all signals in this testbench hierarchy
+
+#10;
+
+);
+
+initial begin
+// ---- VCD dump setup ----
+$dumpfile("basic_gates.vcd"); // name of the VCD file to be generated
+$dumpvars(0, tb2);
+
+// ---- Apply all 4 input combinations ----
+$monitor("Time=%0t a=%b b=%b | AND=%b OR=%b NOT(a)=%b", $time, a, b, y_and, y_or,
+y_not);
+
+a=0; b=0; #10;
+a=0; b=1; #10;
+a=1; b=0; #10;
+a=1; b=1; #10;
+
+#10 $finish;
+
+end
+
+endmodule
+
 <img width="940" height="318" alt="image" src="https://github.com/user-attachments/assets/8a343bdb-ffb4-4aac-8b88-cf59eca374a8" />
 
 # Simulation Procedure
@@ -78,9 +128,8 @@ Y_NOT = A'
 The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis, matching the expected truth table.
 Output
 # OUTPUT
+<img width="755" height="202" alt="image" src="https://github.com/user-attachments/assets/704caafb-0a9f-466d-a16b-aae15277e815" />
 
-
- 
 # Viva-Voce Questions
 
 •	What is a logic gate?
